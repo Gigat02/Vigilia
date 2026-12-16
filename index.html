@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#0d1b2a">
+  <meta name="description" content="Babbo Natale ha combinato un pasticcio: tre famiglie, tre cacce al tesoro a casa dei nonni.">
+  <title>Il pasticcio di Babbo Natale</title>
+  <link rel="icon" href="assets/icona.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="assets/style.css?v=c9d31f1b">
+</head>
+<body>
+  <canvas id="neve" aria-hidden="true"></canvas>
+
+  <header class="barra">
+    <span class="marchio">❄ Vigilia 2026</span>
+    <button class="btn-condividi" id="apri-qr" type="button">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM5 5v3h3V5zM16 5v3h3V5zM5 16v3h3v-3zM14 14h3v3h-3zM18 18h3v3h-3zM14 18h3v3h-3zM18 14h3v3h-3z"/></svg>
+      Condividi
+    </button>
+  </header>
+
+  <!-- HOME -->
+  <main id="home">
+    <section class="intro">
+      <p class="sopratitolo">Notizia urgente dal Polo Nord</p>
+      <h1>Il pasticcio di<br><span>Babbo Natale</span></h1>
+
+      <article class="pergamena">
+        <p><span class="verso">Quest'anno al Polo c'è stata confusione,</span>
+        <span class="verso">Babbo Natale ha combinato un pasticcione:</span>
+        <span class="verso">la slitta era carica fino al soffitto,</span>
+        <span class="verso">ma una renna ha starnutito… e giù, dritto dritto!</span></p>
+
+        <p><span class="verso">I pacchi son caduti su un tetto conosciuto,</span>
+        <span class="verso">proprio quello dei nonni: chi l'avrebbe mai creduto?</span>
+        <span class="verso">Gli elfi in tutta fretta li han nascosti qua e là,</span>
+        <span class="verso">ma ora nessuno ricorda dove sta!</span></p>
+
+        <p><span class="verso">Tre famiglie, tre tesori, tre misteri da svelare:</span>
+        <span class="verso">Tommasi, Busdon e Rautnik, è ora di cercare!</span>
+        <span class="verso">Quattro enigmi per squadra, quattro numeri da trovare:</span>
+        <span class="verso">mettili insieme e il regalo potrai scovare.</span></p>
+
+        <p class="firma">— Gli Elfi (un po' pasticcioni)</p>
+      </article>
+
+      <a class="scendi" href="#famiglie">Scegli la tua famiglia<span aria-hidden="true">↓</span></a>
+    </section>
+
+    <section class="famiglie" id="famiglie">
+      <h2>Chi siete?</h2>
+      <p class="sotto">Ogni famiglia ha la sua caccia al tesoro.</p>
+      <div class="cartellini">
+        <a class="cartellino rosso" href="#/tommasi"><span class="laccio"></span><small>Famiglia</small>Tommasi<em class="stato" data-stato="tommasi"></em></a>
+        <a class="cartellino verde" href="#/busdon"><span class="laccio"></span><small>Famiglia</small>Busdon<em class="stato" data-stato="busdon"></em></a>
+        <a class="cartellino oro" href="#/rautnik"><span class="laccio"></span><small>Famiglia</small>Rautnik<em class="stato" data-stato="rautnik"></em></a>
+      </div>
+      <p class="regole">Come si gioca: leggete l'indovinello, cercate in casa dei nonni il biglietto con il vostro cognome e inserite il numero che c'è scritto. Dopo quattro numeri giusti scoprite dove gli elfi hanno nascosto il vostro regalo.</p>
+    </section>
+  </main>
+
+  <!-- CACCIA AL TESORO -->
+  <main id="caccia" hidden>
+    <a class="indietro" href="#">← Torna alla home</a>
+    <h1 class="titolo-caccia">Famiglia <span id="nome-famiglia"></span></h1>
+
+    <ol class="palline" id="palline" aria-label="Avanzamento"></ol>
+
+    <article class="scheda" id="scheda" aria-live="polite">
+      <p class="passo" id="passo"></p>
+      <div class="testo" id="testo"></div>
+    </article>
+
+    <section class="tastierino" id="tastierino">
+      <p class="domanda">Che numero avete trovato?</p>
+      <div class="tasti" id="tasti"></div>
+      <p class="messaggio" id="messaggio" role="status"></p>
+    </section>
+
+    <button class="ricomincia" id="ricomincia" type="button">Ricomincia da capo</button>
+  </main>
+
+  <!-- QR -->
+  <dialog id="qr">
+    <h2>Condividi il sito</h2>
+    <p>Inquadra il codice con la fotocamera</p>
+    <img src="assets/qr.svg" alt="Codice QR del sito" width="240" height="240">
+    <p class="link" id="link"></p>
+    <div class="azioni">
+      <button type="button" id="copia">Copia link</button>
+      <button type="button" id="chiudi-qr" class="secondario">Chiudi</button>
+    </div>
+  </dialog>
+
+  <script src="assets/app.js?v=c9d31f1b"></script>
+</body>
+</html>
